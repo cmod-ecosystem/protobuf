@@ -1,25 +1,17 @@
+# cmod manifest for protobuf-lite (https://github.com/protocolbuffers/protobuf):
+# the C++ "lite" runtime, as upstream's CMake target libprotobuf-lite builds
+# it. The sources are src/file_lists.cmake's libprotobuf_lite_srcs, plus
+# third_party/utf8_range/utf8_range.c (upstream's utf8_validity, which
+# libprotobuf-lite links). It depends on Abseil, as upstream does.
 [package]
 name = "protobuf"
 version = "7.35.0"
-edition = "2023"
-authors = []
-
-[module]
-name = "com.github.cmod_ecosystem.protobuf"
-root = "src/lib.cppm"
+description = "Protocol Buffers - the C++ lite runtime"
+authors = ["Google Inc."]
+license = "BSD-3-Clause"
 
 [dependencies]
 "github.com/cmod-ecosystem/abseil-cpp" = { branch = "cmod-support" }
-
-[dev-dependencies]
-
-[build-dependencies]
-
-[features]
-
-[compat]
-cpp = ">=17"
-platforms = []
 
 [toolchain]
 compiler = "clang"
@@ -27,18 +19,34 @@ cxx_standard = "17"
 
 [build]
 type = "static-lib"
-parallel = true
-incremental = true
-include_dirs = ["src"]
-extra_flags = []
-sources = []
-exclude = ["src/google/protobuf/compiler/cpp/tools/*"]
-
-[target]
-
-# ==========================================================
-# TODO: Manual dependency mapping needed
-# ==========================================================
-# find_package(Threads) -> system threading library
-# find_package(ZLIB) -> optional zlib compression support
-#   e.g. "github.com/madler/zlib" = "^1.0"
+sources = [
+    "src/google/protobuf/any_lite.cc",
+    "src/google/protobuf/arena.cc",
+    "src/google/protobuf/arena_align.cc",
+    "src/google/protobuf/arenastring.cc",
+    "src/google/protobuf/arenaz_sampler.cc",
+    "src/google/protobuf/extension_set.cc",
+    "src/google/protobuf/generated_enum_util.cc",
+    "src/google/protobuf/generated_message_tctable_lite.cc",
+    "src/google/protobuf/generated_message_util.cc",
+    "src/google/protobuf/implicit_weak_message.cc",
+    "src/google/protobuf/inlined_string_field.cc",
+    "src/google/protobuf/io/coded_stream.cc",
+    "src/google/protobuf/io/io_win32.cc",
+    "src/google/protobuf/io/zero_copy_stream.cc",
+    "src/google/protobuf/io/zero_copy_stream_impl.cc",
+    "src/google/protobuf/io/zero_copy_stream_impl_lite.cc",
+    "src/google/protobuf/map.cc",
+    "src/google/protobuf/message_lite.cc",
+    "src/google/protobuf/micro_string.cc",
+    "src/google/protobuf/parse_context.cc",
+    "src/google/protobuf/port.cc",
+    "src/google/protobuf/raw_ptr.cc",
+    "src/google/protobuf/repeated_field.cc",
+    "src/google/protobuf/repeated_ptr_field.cc",
+    "src/google/protobuf/stubs/common.cc",
+    "src/google/protobuf/wire_format_lite.cc",
+    "third_party/utf8_range/utf8_range.c",
+]
+include_dirs = ["src", "third_party/utf8_range"]
+extra_flags = ["-DGOOGLE_PROTOBUF_CMAKE_BUILD"]
