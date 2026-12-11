@@ -11,7 +11,7 @@ authors = ["Google Inc."]
 license = "BSD-3-Clause"
 
 [dependencies]
-"github.com/cmod-ecosystem/abseil-cpp" = { branch = "msvc" }
+"github.com/cmod-ecosystem/abseil-cpp" = { branch = "cmod-support" }
 
 [toolchain]
 compiler = "clang"
